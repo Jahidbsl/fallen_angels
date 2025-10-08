@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Models\category;
+use Livewire\Component;
+
+class CategoriesPage extends Component
+{
+    public function render()
+    {
+        $categories = category::where('is_active', 1)->get();
+
+        return view('livewire.categories-page', [
+            'categories' => $categories
+
+        ]);
+    }
+}
